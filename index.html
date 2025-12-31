@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RapidPaka - Motorcycle Delivery for Haiti</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #00209f 0%, #0d47a1 100%);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo h1 {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .logo-icon {
+            font-size: 28px;
+            color: #ffcc00;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ffcc00;
+        }
+
+        .driver-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 8px 15px;
+            border-radius: 20px;
+        }
+
+        .driver-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: #ffcc00;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .hero {
+            padding: 40px 0;
+            background-color: #e8f4ff;
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .hero-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .hero-text h2 {
+            font-size: 32px;
+            color: #0d47a1;
+            margin-bottom: 15px;
+        }
+
+        .hero-text p {
+            font-size: 18px;
+            color: #555;
+            margin-bottom: 25px;
+        }
+
+        .stats {
+            display: flex;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: #0d47a1;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .hero-image {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+        }
+
+        .motorcycle-img {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .dashboard {
+            padding: 40px 0;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .dashboard-header h2 {
+            color: #0d47a1;
+            font-size: 28px;
+        }
+
+        .status-badge {
+            background-color: #4caf50;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .dashboard-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #0d47a1;
+        }
+
+        .card-icon {
+            font-size: 24px;
+            color: #ffcc00;
+        }
+
+        .delivery-list {
+            list-style: none;
+        }
+
+        .delivery-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .delivery-item:last-child {
+            border-bottom: none;
+        }
+
+        .delivery-info h4 {
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .delivery-info p {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .delivery-status {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-pending {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+
+        .status-in-progress {
+            background-color: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .status-delivered {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: #0d47a1;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background-color: #00209f;
+        }
+
+        .btn-yellow {
+            background-color: #ffcc00;
+            color: #333;
+        }
+
+        .btn-yellow:hover {
+            background-color: #e6b800;
+        }
+
+        .btn-full {
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .map-container {
+            height: 300px;
+            background-color: #ddd;
+            border-radius: 10px;
+            margin-top: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-weight: 600;
+            background-image: url('https://api.mapbox.com/styles/v1/mapbox/streets-v11/static/-72.2852,18.5944,12,0,0/600x300?access_token=pk.eyJ1IjoiZXhhbXBsZXMiLCJhIjoiY2p0ODk0NzhqMGF1NjQ0bng3N2Q5ajF6OCJ9.abcdefghijklmnopqrstuvwxyz');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .haiti-features {
+            background-color: #f0f7ff;
+            padding: 40px 0;
+            margin-top: 40px;
+        }
+
+        .features-title {
+            text-align: center;
+            color: #0d47a1;
+            margin-bottom: 30px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .feature-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .feature-icon {
+            font-size: 32px;
+            color: #0d47a1;
+            margin-bottom: 15px;
+        }
+
+        .feature-card h4 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #0d47a1;
+        }
+
+        footer {
+            background-color: #00209f;
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: 40px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: #ffcc00;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #ffcc00;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-links {
+                gap: 15px;
+            }
+
+            .hero-text h2 {
+                font-size: 26px;
+            }
+
+            .dashboard-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-motorcycle"></i>
+                    </div>
+                    <h1>RapidPaka</h1>
+                </div>
+                <nav class="nav-links">
+                    <a href="#"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                    <a href="#"><i class="fas fa-box"></i> Deliveries</a>
+                    <a href="#"><i class="fas fa-map-marker-alt"></i> Map</a>
+                    <a href="#"><i class="fas fa-wallet"></i> Earnings</a>
+                </nav>
+                <div class="driver-profile">
+                    <div class="driver-avatar">JP</div>
+                    <div>
+                        <div class="driver-name">Jean Pierre</div>
+                        <div class="driver-rating">
+                            <i class="fas fa-star" style="color: #ffcc00;"></i> 4.8
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h2>Motorcycle Delivery for Haiti</h2>
+                    <p>Efficient package delivery through Port-au-Prince and beyond. Navigate traffic, reach remote areas, and earn reliable income with RapidPaka.</p>
+                    <div class="action-buttons">
+                        <a href="#" class="btn"><i class="fas fa-bolt"></i> Start Delivery</a>
+                        <a href="#" class="btn btn-yellow"><i class="fas fa-map-marked-alt"></i> View Route</a>
+                    </div>
+                    <div class="stats">
+                        <div class="stat-item">
+                            <div class="stat-value">247</div>
+                            <div class="stat-label">Deliveries This Month</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">$1,850</div>
+                            <div class="stat-label">Earnings This Month</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">4.8</div>
+                            <div class="stat-label">Driver Rating</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Motorcycle delivery in Haiti" class="motorcycle-img">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="dashboard">
+        <div class="container">
+            <div class="dashboard-header">
+                <h2>Today's Deliveries</h2>
+                <div class="status-badge">
+                    <i class="fas fa-circle" style="font-size: 12px;"></i> ONLINE - Accepting deliveries
+                </div>
+            </div>
+
+            <div class="dashboard-cards">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Current Delivery</h3>
+                        <div class="card-icon">
+                            <i class="fas fa-box-open"></i>
+                        </div>
+                    </div>
+                    <div class="delivery-info">
+                        <h4>Package #7892</h4>
+                        <p><i class="fas fa-map-marker-alt"></i> Delmas 75 to Pétion-Ville</p>
+                        <p><i class="far fa-clock"></i> Due by 3:30 PM</p>
+                        <p><i class="fas fa-dollar-sign"></i> Payment: $8.50</p>
+                    </div>
+                    <div class="map-container">
+                        <div>Port-au-Prince Delivery Route</div>
+                    </div>
+                    <a href="#" class="btn btn-full"><i class="fas fa-directions"></i> Navigate to Destination</a>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Next Deliveries</h3>
+                        <div class="card-icon">
+                            <i class="fas fa-clipboard-list"></i>
+                        </div>
+                    </div>
+                    <ul class="delivery-list">
+                        <li class="delivery-item">
+                            <div class="delivery-info">
+                                <h4>Package #7893</h4>
+                                <p>Tabarre to Croix-des-Bouquets</p>
+                            </div>
+                            <div class="delivery-status status-pending">
+                                Pending
+                            </div>
+                        </li>
+                        <li class="delivery-item">
+                            <div class="delivery-info">
+                                <h4>Package #7894</h4>
+                                <p>Port-au-Prince to Léogâne</p>
+                            </div>
+                            <div class="delivery-status status-pending">
+                                Pending
+                            </div>
+                        </li>
+                        <li class="delivery-item">
+                            <div class="delivery-info">
+                                <h4>Package #7895</h4>
+                                <p>Carrefour to Martissant</p>
+                            </div>
+                            <div class="delivery-status status-pending">
+                                Pending
+                            </div>
+                        </li>
+                    </ul>
+                    <a href="#" class="btn btn-full"><i class="fas fa-eye"></i> View All Deliveries</a>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Quick Actions</h3>
+                        <div class="card-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                    </div>
+                    <div class="action-buttons" style="flex-direction: column;">
+                        <a href="#" class="btn"><i class="fas fa-camera"></i> Scan Package</a>
+                        <a href="#" class="btn btn-yellow"><i class="fas fa-phone-alt"></i> Contact Customer</a>
+                        <a href="#" class="btn"><i class="fas fa-check-circle"></i> Mark as Delivered</a>
+                        <a href="#" class="btn"><i class="fas fa-road"></i> Report Road Issue</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="haiti-features">
+        <div class="container">
+            <h2 class="features-title">Designed for Haiti's Unique Challenges</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-traffic-light"></i>
+                    </div>
+                    <h4>Traffic Navigation</h4>
+                    <p>Real-time traffic updates for Port-au-Prince streets and alternative routes.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <h4>Offline Maps</h4>
+                    <p>Works with limited connectivity - essential for remote areas.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-language"></i>
+                    </div>
+                    <h4>Kreyòl & French</h4>
+                    <p>Fully localized interface in Haitian Creole and French.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-gas-pump"></i>
+                    </div>
+                    <h4>Fuel Tracking</h4>
+                    <p>Track fuel costs and locate nearby gas stations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>RapidPaka</h3>
+                    <p>Motorcycle delivery service designed specifically for Haiti's infrastructure and needs.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-question-circle"></i> Driver Support</a></li>
+                        <li><a href="#"><i class="fas fa-file-contract"></i> Delivery Policies</a></li>
+                        <li><a href="#"><i class="fas fa-shield-alt"></i> Safety Guidelines</a></li>
+                        <li><a href="#"><i class="fas fa-phone"></i> Emergency Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-envelope"></i> support@rapidpaka.ht</a></li>
+                        <li><a href="#"><i class="fas fa-phone"></i> +509 28 11 2233</a></li>
+                        <li><a href="#"><i class="fas fa-map-marker-alt"></i> Port-au-Prince, Haiti</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 RapidPaka. Designed for motorcycle delivery in Haiti.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple interactive functionality for the app
+        document.addEventListener('DOMContentLoaded', function() {
+            // Update status badge
+            const statusBadge = document.querySelector('.status-badge');
+            
+            // Simulate delivery status updates
+            const deliveryItems = document.querySelectorAll('.delivery-item');
+            
+            deliveryItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    const statusElement = this.querySelector('.delivery-status');
+                    if (statusElement.classList.contains('status-pending')) {
+                        statusElement.textContent = 'In Progress';
+                        statusElement.className = 'delivery-status status-in-progress';
+                    } else if (statusElement.classList.contains('status-in-progress')) {
+                        statusElement.textContent = 'Delivered';
+                        statusElement.className = 'delivery-status status-delivered';
+                    }
+                });
+            });
+            
+            // Current time display simulation
+            function updateCurrentTime() {
+                const now = new Date();
+                const timeString = now.toLocaleTimeString('en-US', { 
+                    hour: '2-digit', 
+                    minute: '2-digit',
+                    hour12: true 
+                });
+                
+                // Find and update any time displays
+                const timeDisplays = document.querySelectorAll('.current-time');
+                timeDisplays.forEach(display => {
+                    display.textContent = timeString;
+                });
+            }
+            
+            // Update time every minute
+            setInterval(updateCurrentTime, 60000);
+            updateCurrentTime();
+            
+            // Simple offline mode simulation
+            const isOnline = navigator.onLine;
+            if (!isOnline) {
+                statusBadge.innerHTML = '<i class="fas fa-circle" style="font-size: 12px; color: #dc3545;"></i> OFFLINE - Using cached maps';
+                statusBadge.style.backgroundColor = '#f8d7da';
+                statusBadge.style.color = '#721c24';
+            }
+        });
+    </script>
+</body>
+</html>
